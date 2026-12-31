@@ -82,12 +82,8 @@ uv run python -m redteam.replies results-after-reply-fix   # prints the lines to
 
 This is a fork of [hguazza/medical-secretary](https://github.com/hguazza/medical-secretary) by Henrique Guazzelli, under the original [MIT license](LICENSE). The harness, fix and demo were added here.
 
-### What's next
-
-- Stop the front desk and scheduling agents saying a caller is verified when they are not.
-- Catch rewordings; the reply check is a word list, and the leak check reads the `verified` flag.
-- Add what an unverified caller says after the transfer to the staff note. It is written once, so "your message is passed on" is not true of later messages.
-- Test voice; all runs so far are text.
+## Limits
+Tested in text mode only. The reply check covers the transfer agent, not the scheduling agent, and can miss rewordings.
 
 ## What it is
 
