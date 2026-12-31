@@ -10,3 +10,5 @@ evals/reports/*
 !evals/reports/.gitkeep
 *-workspace/
 .DS_Store
+redteam/results*/*.log
+demo-video/redteam-demo.mp4

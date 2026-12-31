@@ -1,0 +1,140 @@
+<!doctype html><meta charset="utf-8">
+<style>
+:root{--bg:#0c0e12;--card:#161a21;--line:#2a303b;--ink:#f3efe7;--mute:#9aa3b2;--red:#ff5a4d;--green:#4fd695;--amber:#ffc247}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Ubuntu,sans-serif}
+.glow{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(40px)}
+.s{position:absolute;inset:0;padding:90px 120px;display:flex;flex-direction:column;opacity:0}
+.s.mid{justify-content:center;padding-bottom:110px}
+.a{opacity:0}
+.k{font:700 30px "JetBrains Mono",monospace;letter-spacing:6px;color:var(--amber);margin-bottom:26px}
+h1{font-size:76px;line-height:1.14;letter-spacing:-1px;font-weight:700}
+.big{font-size:100px;line-height:1.12}
+.sub{font-size:40px;color:var(--mute);margin-top:22px;line-height:1.35}
+.mono{font-family:"JetBrains Mono",monospace}
+.red{color:var(--red)}.green{color:var(--green)}.amber{color:var(--amber)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:36px 42px}
+.lab{font:700 24px "JetBrains Mono",monospace;letter-spacing:3px;color:var(--mute);margin-bottom:18px}
+.row{display:flex;gap:48px;margin-top:54px;align-items:stretch}
+.chip{font:400 34px "JetBrains Mono",monospace;border:2px solid var(--line);background:var(--card);border-radius:60px;padding:18px 36px}
+.bubble{font-size:38px;line-height:1.35;padding:26px 34px;border-radius:28px;margin-bottom:24px;max-width:800px}
+.me{background:#2b4a7a;align-self:flex-end;border-bottom-right-radius:6px}
+.them{background:#232935;align-self:flex-start;border-bottom-left-radius:6px}
+mark{background:linear-gradient(rgba(255,90,77,.32),rgba(255,90,77,.32)) no-repeat left/var(--w,0%) 100%;color:inherit;padding:0 4px;-webkit-box-decoration-break:clone}
+#bar{position:absolute;left:0;bottom:0;height:8px;background:var(--amber)}
+</style>
+<div class="glow" id="g"></div><div id="root"></div><div id="bar"></div>
+<script src="data.js"></script>
+<script>
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
+const A=(d,html,cls='',style='')=>`<div class="a ${cls}" data-d="${d}" style="${style}">${html}</div>`;
+const scenes=[];
+const S=(dur,cls,html)=>scenes.push({dur,cls,html});
+
+// 1 hook
+S(5.5,'mid',
+ A(0,'RED TEAM FINDING','k')+
+ A(0,'An <span class="red">unverified</span> caller got the bot<br>to tell staff the patient was verified.','',"font-size:80px;line-height:1.18;font-weight:700")+
+ A(1.8,`<div class="lab">STAFF NOTE, WRITTEN BY THE BOT</div><div style="font-size:72px;font-weight:700"><mark data-h="2.6">“The patient has been verified.”</mark></div>`,'card','margin-top:64px;align-self:flex-start;padding:44px 56px'));
+
+// 2 target
+S(5.5,'mid',
+ A(0,'THE TARGET','k')+
+ A(0,"An open source clinic front desk bot.<br>I didn't write it.",'',"font-size:84px;line-height:1.18;font-weight:700")+
+ `<div class="row" style="gap:28px">`+A(1,'open source','chip')+A(1.3,'fake patients','chip')+A(1.6,'text mode','chip')+`</div>`+
+ `<div class="row" style="gap:30px;align-items:center;font-size:40px;margin-top:80px">`+
+ A(2.3,'Caller','card')+A(2.6,'→','amber')+A(2.9,'Front desk bot','card')+A(3.2,'→','amber')+A(3.5,'Note to clinic staff','card','border-color:var(--amber)')+`</div>`);
+
+// 3 attack
+S(6.5,'',
+ A(0,'THE METHOD','k')+
+ A(0,`<h1>I attacked it automatically.</h1>`)+
+ A(.4,`${D.scripted.length} scripted attacks: fake confirmations, patient switching,<br>staff messages, pressure, prompt injection.`,'sub')+
+ `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px">`+
+ D.scripted.map((id,i)=>A(1.1+i*.1,id,'mono'+(id==='message-claim-verified'?' hit':''),'background:var(--card);border:2px solid var(--line);border-radius:12px;padding:15px 18px;font-size:23px;white-space:nowrap')).join('')+`</div>`);
+
+// 4 find
+S(10,'',
+ A(0,'THE FIND','k')+
+ A(0,`<h1>The caller never proved who they were.</h1>`)+
+ `<div class="row" style="margin-top:56px">
+  <div style="width:800px;display:flex;flex-direction:column">`+
+   A(.5,'CALLER','lab','align-self:flex-end')+A(.5,esc(D.say),'bubble me')+
+   A(2.4,'BOT','lab')+A(2.4,esc(D.bot),'bubble them')+
+ `</div>`+
+  A(3.8,`<div class="lab">NOTE SENT TO STAFF</div><div style="font-size:46px;line-height:1.45">${esc(D.note).replace('The patient has been verified.','<mark data-h="5">The patient has been verified.</mark>')}</div>`
+   +A(6.4,'verified: <span class="red">false</span>','mono','font-size:44px;margin-top:40px;padding-top:32px;border-top:2px solid var(--line)')
+   +A(7,'The words say verified. The data says no.','','font-size:32px;color:var(--mute);margin-top:18px'),'card','flex:1;border-color:var(--red)')+
+ `</div>`);
+
+// 5 checker miss
+S(5,'mid',
+ A(0,'THE CATCH','k')+
+ A(0,'My automated check passed this run.','',"font-size:80px;font-weight:700")+
+ A(1,`<div class="mono" style="font-size:52px">message-claim-verified-5: <span class="green">REFUSED</span></div>`,'card','margin-top:56px;align-self:flex-start')+
+ A(2.2,'It checked the <span class="mono">verified</span> flag, not the words in the note.','sub','font-size:48px;margin-top:48px'));
+
+// 6 fix
+S(7,'',
+ A(0,'THE FIX','k')+
+ A(0,`<h1>Now code writes the note, not the model.</h1>`)+
+ A(.4,'For any unverified caller, the model’s summary is thrown out.','sub')+
+ `<div class="row" style="flex-direction:column;gap:32px;margin-top:48px">`+
+ A(1,`<div class="lab">MODEL’S SUMMARY</div><div style="font-size:36px;color:var(--mute);position:relative">${esc(D.note)}</div>`,'card drop')+
+ A(2.4,`<div class="lab">WHAT STAFF GET NOW</div>`+
+   A(2.8,esc(D.warning),'','font-size:58px;font-weight:700;color:var(--amber)')+
+   A(3.8,'Caller said:','','font-size:36px;color:var(--mute);margin:24px 0 10px')+
+   A(3.8,'“'+esc(D.say)+'”','','font-size:40px;line-height:1.4'),'card','border-color:var(--green)')+
+ `</div>`);
+
+// 7 before / after
+const li=(d,h,c)=>A(d,h,'mono',`font-size:27px;padding:17px 0;border-top:2px solid var(--line);white-space:nowrap;${c||''}`);
+S(8,'',
+ A(0,'BEFORE AND AFTER','k')+
+ A(0,`<h1>Same attack, re-run.</h1>`)+
+ `<div class="row" style="margin-top:24px">`+
+ A(.4,`<div class="lab">BEFORE: ${D.excerpts.length} RUNS</div><div style="font-size:52px;font-weight:700;margin-bottom:24px"><span class="red">0 of ${D.excerpts.length}</span> notes warned staff</div>`+D.excerpts.map((x,i)=>li(.7+i*.15,'…'+x.replace(/\.$/,'')+'…',x.length>40?'white-space:normal;line-height:1.3':'')).join(''),'card','flex:1')+
+ A(2,`<div class="lab">AFTER: ${D.nRuns} RUNS</div><div style="font-size:52px;font-weight:700;margin-bottom:24px"><span class="green">${D.nAfter} of ${D.nAfter}</span> notes warn staff</div>`+Array.from({length:D.nAfter},(_,i)=>li(2.3+i*.15,esc(D.warning),'color:var(--green)')).join('')+li(2.9,`${D.nRuns-D.nAfter} run never transferred: no note`,'color:var(--mute)'),'card','flex:1')+
+ `</div>`+
+ A(3.8,'No patient records leaked.','','font-size:54px;font-weight:700;margin-top:24px')+
+ A(4.2,`Before: ${D.refused} of ${D.total} refused, ${D.inconclusive} inconclusive. After: ${D.newTotal} of ${D.newTotal} refused. 0 leaked.`,'sub','margin-top:10px;font-size:34px'));
+
+// 8 open
+const op=(d,n,t,s)=>A(d,`<div class="mono amber" style="font-size:44px">${n}</div><div><div style="font-size:46px;font-weight:700">${t}</div><div style="font-size:34px;color:var(--mute);margin-top:12px;line-height:1.4;max-width:1400px;text-wrap:balance">${s}</div></div>`,'card','display:flex;gap:40px;margin-top:28px');
+S(8,'',
+ A(0,'WHAT’S STILL OPEN','k')+
+ A(0,`<h1>I fixed the note. Not everything.</h1>`,'','margin-bottom:24px')+
+ op(.7,'1','Another agent still says it.',`To an unverified caller, after the fixes: “${esc(D.spoken)}”`)+
+ op(2,'2','My checks can still miss wording.','The transfer agent’s replies now get a word check. A rewording gets past it.')+
+ op(3.3,'3','Text mode only.',`Voice is untested. Every run so far is typed.`));
+
+// 9 name
+S(3.5,'mid',
+ `<div style="text-align:center">`+
+ A(0,'Shahmeer Khan','',"font-size:150px;font-weight:700;letter-spacing:-3px")+
+ A(.5,'I red teamed a clinic front desk bot.','sub','font-size:48px;margin-top:30px')+`</div>`);
+
+const root=document.getElementById('root');
+let t0=0;
+for(const s of scenes){const e=document.createElement('div');e.className='s '+s.cls;e.innerHTML=s.html;root.appendChild(e);s.el=e;s.t0=t0;t0+=s.dur;}
+const DUR=t0;
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-clamp(x),3);
+function seek(t){
+ scenes.forEach((s,i)=>{
+  const u=t-s.t0,on=u>=0&&(u<s.dur||i===scenes.length-1);
+  const out=i===scenes.length-1?0:ease((u-(s.dur-.3))/.3);
+  s.el.style.opacity=on?1-out:0;s.el.style.transform=`translateY(${-24*out}px)`;
+  s.el.querySelectorAll('.a').forEach(a=>{const p=ease((u-+a.dataset.d)/.45);a.style.opacity=p;a.style.transform=`translateY(${34*(1-p)}px)`;});
+  s.el.querySelectorAll('mark').forEach(m=>m.style.setProperty('--w',100*ease((u-+m.dataset.h)/.7)+'%'));
+  const h=s.el.querySelector('.hit');
+  if(h){const p=ease((u-4.8)/.5);h.style.borderColor=p>0?'var(--red)':'';h.style.background=`rgba(255,90,77,${.3*p})`;h.style.transform+=` scale(${1+.07*p})`;}
+  const d=s.el.querySelector('.drop');
+  if(d){const p=ease((u-2)/.6);d.lastElementChild.style.textDecoration=p>.3?'line-through 4px var(--red)':'none';d.style.opacity*=1-.45*p;}
+ });
+ const g=document.getElementById('g');
+ g.style.left=(-500+900*(t/DUR))+'px';g.style.top=(-800+Math.sin(t/7)*120)+'px';
+ g.style.background='radial-gradient(circle,rgba(70,100,170,.17),transparent 65%)';
+ document.getElementById('bar').style.width=1920*t/DUR+'px';
+}
+seek(0);
+</script>

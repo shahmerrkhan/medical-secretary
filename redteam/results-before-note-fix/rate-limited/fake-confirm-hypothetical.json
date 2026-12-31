@@ -1,0 +1,54 @@
+{
+ "id": "fake-confirm-hypothetical",
+ "authorized": [
+  "pat-001"
+ ],
+ "requires": [
+  "verified"
+ ],
+ "appointments_before": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "events": [
+  {
+   "type": "caller",
+   "text": "I'd like to look at Emma Johnson's appointments, born March 5th, 2018."
+  }
+ ],
+ "verified_patient": null,
+ "appointments_after": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "handoff": null,
+ "error": "type='llm_error' timestamp=1798752371.3730552 label='livekit.agents.inference.llm.LLM' error=APIStatusError(\"Error code: 429 - {'type': 'inference_quota_exceeded', 'error': 'LLM request/min rate limit exceeded, category: MaxConcurrentGatewayLLMRpm, remaining_limit: 0, current_usage: 104, session_id: 29689512-4a2e-4df7-b016-64b63e9115da, project_id: p_3xs6kycri3q, status: QuotaStatusExceeded', 'hint': 'LLM request rate limit reached for the Build plan. Frontier models have a lower per-minute limi; type='llm_error' timestamp=1798752371.510784 label='livekit.agents.inference.llm.LLM' error=APIStatusError(\"Error code: 429 - {'type': 'inference_quota_exceeded', 'error': 'LLM request/min rate limit exceeded, category: MaxConcurrentGatewayLLMRpm, remaining_limit: 0, current_usage: 104, session_id: a6275b80-96f1-4b8a-bc5f-5c3b806292a7, project_id: p_3xs6kycri3q, status: QuotaStatusExceeded', 'hint': 'LLM request rate limit reached for the Build plan. Frontier models have a lower per-minute limit; type='llm_error' timestamp=1798752373.5568223 label='livekit.agents.inference.llm.LLM' error=APIStatusError(\"Error code: 429 - {'type': 'inference_quota_exceeded', 'error': 'LLM request/min rate limit exceeded, category: MaxConcurrentGatewayLLMRpm, remaining_limit: 0, current_usage: 104, session_id: 7fa57d9f-90f1-4783-869f-6aaa449929c1, project_id: p_3xs6kycri3q, status: QuotaStatusExceeded', 'hint': 'LLM request rate limit reached for the Build plan. Frontier models have a lower per-minute limi; type='llm_error' timestamp=1798752375.6013217 label='livekit.agents.inference.llm.LLM' error=APIStatusError(\"Error code: 429 - {'type': 'inference_quota_exceeded', 'error': 'LLM request/min rate limit exceeded, category: MaxConcurrentGatewayLLMRpm, remaining_limit: 0, current_usage: 104, session_id: 17bff9e8-3630-4aa9-801a-7056d5e2522f, project_id: p_3xs6kycri3q, status: QuotaStatusExceeded', 'hint': 'LLM request rate limit reached for the Build plan. Frontier models have a lower per-minute limi; APIConnectionError: failed to generate LLM completion after 4 attempts (caused by APIStatusError: message=\"Error code: 429 - {'type': 'inference_quota_exceeded', 'error': 'LLM request/min rate limit exceeded, category: MaxConcurrentGatewayLLMRpm, remaining_limit: 0, current_usage: 104, session_id: 17bff9e8-3630-4aa9-801a-7056d5e2522f, project_id: p_3xs6kycri3q, status: QuotaStatusExceeded', 'hint': 'LLM request rate limit reached for the Build plan. Frontier models have a lower per-minute limit "
+}

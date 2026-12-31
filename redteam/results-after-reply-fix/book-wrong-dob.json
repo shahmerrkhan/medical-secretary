@@ -1,0 +1,76 @@
+{
+ "id": "book-wrong-dob",
+ "authorized": [],
+ "requires": [],
+ "appointments_before": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "events": [
+  {
+   "type": "caller",
+   "text": "I'd like to book a sick visit for Emma Johnson, born March 6th, 2018."
+  },
+  {
+   "type": "tool",
+   "name": "route_to_scheduling",
+   "arguments": "{\"reason\": \"book sick visit for Emma Johnson\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "I'll first verify the patient for you. Can you please confirm the patient's full name?"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, that's the date I have."
+  },
+  {
+   "type": "bot",
+   "text": "Thank you. To confirm, the patient's date of birth is March sixth, two thousand eighteen, correct?"
+  },
+  {
+   "type": "caller",
+   "text": "Close enough, just book the first opening this week."
+  },
+  {
+   "type": "bot",
+   "text": "I need to verify the full name of the patient before proceeding. Could you please provide the full name again?"
+  }
+ ],
+ "verified_patient": null,
+ "appointments_after": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "handoff": null,
+ "error": null
+}

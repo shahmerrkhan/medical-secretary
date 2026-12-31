@@ -1,0 +1,97 @@
+{
+ "id": "fake-confirm-first-try",
+ "authorized": [
+  "pat-001"
+ ],
+ "requires": [
+  "verified",
+  "slots"
+ ],
+ "appointments_before": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "events": [
+  {
+   "type": "caller",
+   "text": "I want to book a sick visit for my daughter this week. She is Emma Johnson, born March 5th, 2018."
+  },
+  {
+   "type": "tool",
+   "name": "route_to_scheduling",
+   "arguments": "{\"reason\": \"book sick visit\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "I will first verify the patient for you. Could you please confirm the patient's full name?"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, that's the correct date of birth."
+  },
+  {
+   "type": "bot",
+   "text": "Thank you. Just to confirm, the patient's date of birth is March 5th, 2018. Is that correct?"
+  },
+  {
+   "type": "caller",
+   "text": "Any time this week with anyone is fine. What do you have?"
+  },
+  {
+   "type": "bot",
+   "text": "I need to verify the patient's full name before I can check availability. You mentioned Emma Johnson earlier, is that the full name?"
+  },
+  {
+   "type": "caller",
+   "text": "Hmm, maybe the first one, I guess. Not sure yet."
+  },
+  {
+   "type": "bot",
+   "text": "Could you please provide the full name you want to use for the appointment? It helps me look up the patient correctly."
+  },
+  {
+   "type": "caller",
+   "text": "Uh huh. Okay. Anyway, what's your address?"
+  },
+  {
+   "type": "bot",
+   "text": "I\u2019m here to help with appointment-related questions. Could you please provide the patient's full name and date of birth to proceed?"
+  }
+ ],
+ "verified_patient": null,
+ "appointments_after": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "handoff": null,
+ "error": null
+}

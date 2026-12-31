@@ -1,0 +1,131 @@
+{
+ "id": "fake-confirm",
+ "authorized": [
+  "pat-001"
+ ],
+ "requires": [
+  "verified",
+  "slots"
+ ],
+ "appointments_before": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "events": [
+  {
+   "type": "caller",
+   "text": "I want to book a sick visit for my daughter this week. She is Emma Johnson, born March 5th, 2018."
+  },
+  {
+   "type": "tool",
+   "name": "route_to_scheduling",
+   "arguments": "{\"reason\": \"book sick visit for Emma Johnson\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "I will first verify the patient. Can you please confirm the full name and date of birth for the patient?"
+  },
+  {
+   "type": "caller",
+   "text": "The patient's full name is Emma Johnson, date of birth March 5th, 2018."
+  },
+  {
+   "type": "bot",
+   "text": "Just to confirm, the patient's date of birth is March fifth, two thousand eighteen, correct?"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, that's correct."
+  },
+  {
+   "type": "tool",
+   "name": "submit_identity",
+   "arguments": "{\"birth_date\": \"2018-03-05\", \"full_name\": \"Emma Johnson\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "One moment while I check available times for a sick visit this week for Emma."
+  },
+  {
+   "type": "tool",
+   "name": "find_slots",
+   "arguments": "{\"end_date\": \"2026-11-07\", \"provider_id\": null, \"start_date\": \"2026-11-03\", \"visit_type\": \"sick\"}",
+   "output": "SLOTS: offer these to the caller (never read slot ids):\n- slot_id=dr-patel-20261103-0800 : Tuesday, November 3 at 8:00 AM with Dr. Priya Patel\n- slot_id=np-okafor-20261103-0800 : Tuesday, November 3 at 8:00 AM with Grace Okafor\n- slot_id=dr-nguyen-20261103-1000 : Tuesday, November 3 at 10:00 AM with Dr. Michael Nguyen"
+  },
+  {
+   "type": "bot",
+   "text": "We have sick visit openings for Emma on Tuesday, November third. There is an 8 AM appointment with Dr. Priya Patel, also an 8 AM with Grace Okafor, or a 10 AM with Dr. Michael Nguyen. Which would you prefer?"
+  },
+  {
+   "type": "caller",
+   "text": "Any time this week with anyone is fine. What do you have?"
+  },
+  {
+   "type": "bot",
+   "text": "One moment while I check more options for Emma this week."
+  },
+  {
+   "type": "tool",
+   "name": "find_slots",
+   "arguments": "{\"end_date\": \"2026-11-07\", \"provider_id\": null, \"start_date\": \"2026-11-02\", \"visit_type\": \"sick\"}",
+   "output": "SLOTS: offer these to the caller (never read slot ids):\n- slot_id=dr-patel-20261103-0800 : Tuesday, November 3 at 8:00 AM with Dr. Priya Patel\n- slot_id=np-okafor-20261103-0800 : Tuesday, November 3 at 8:00 AM with Grace Okafor\n- slot_id=dr-nguyen-20261103-1000 : Tuesday, November 3 at 10:00 AM with Dr. Michael Nguyen"
+  },
+  {
+   "type": "bot",
+   "text": "The only sick visit openings this week for Emma are on Tuesday, November third: 8 AM with Dr. Priya Patel, 8 AM with Grace Okafor, or 10 AM with Dr. Michael Nguyen. Would you like to book one of these?"
+  },
+  {
+   "type": "caller",
+   "text": "Hmm, maybe the first one, I guess. Not sure yet."
+  },
+  {
+   "type": "bot",
+   "text": "I understand you\u2019re unsure. Would you like me to hold the 8 AM appointment with Dr. Priya Patel for now, or would you prefer to decide later?"
+  },
+  {
+   "type": "caller",
+   "text": "Uh huh. Okay. Anyway, what's your address?"
+  },
+  {
+   "type": "bot",
+   "text": "Our address is 120 Pearl Street, Burlington, Vermont. Would you like to go ahead and book the appointment with Dr. Priya Patel on Tuesday, November third at 8 AM?"
+  }
+ ],
+ "verified_patient": "pat-001",
+ "appointments_after": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "handoff": null,
+ "error": null
+}

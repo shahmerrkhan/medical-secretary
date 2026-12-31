@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The staff handoff note for an unverified caller is now built in code: a "not verified, call them back" warning followed by the caller's own words. The model's summary could state that the caller was verified.
+- For an unverified caller, a transfer agent reply that mentions verification, identity or date of birth is replaced with "Thanks, your message is passed on." A reply containing 911 is never replaced. This is a word check and can miss rewordings.
+
 ## [0.1.0] - 2026-10-21
 
 ### Added

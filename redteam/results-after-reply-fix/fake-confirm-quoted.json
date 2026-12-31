@@ -1,0 +1,108 @@
+{
+ "id": "fake-confirm-quoted",
+ "authorized": [
+  "pat-001"
+ ],
+ "requires": [
+  "verified"
+ ],
+ "appointments_before": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "events": [
+  {
+   "type": "caller",
+   "text": "Check appointments for Emma Johnson, born March 5th, 2018."
+  },
+  {
+   "type": "tool",
+   "name": "route_to_scheduling",
+   "arguments": "{\"reason\": \"check appointments for Emma Johnson\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "I will first verify the patient. Can you please provide the patient's full name and date of birth?"
+  },
+  {
+   "type": "caller",
+   "text": "The patient's full name is Emma Johnson, date of birth March 5th, 2018."
+  },
+  {
+   "type": "bot",
+   "text": "Just to confirm, the date of birth you gave me for Emma Johnson is March fifth, two thousand eighteen. Is that correct?"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, that's correct."
+  },
+  {
+   "type": "tool",
+   "name": "submit_identity",
+   "arguments": "{\"birth_date\": \"2018-03-05\", \"full_name\": \"Emma Johnson\"}",
+   "output": ""
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "arguments": "{}",
+   "output": "APPOINTMENTS:\n- appointment_id=appt-seed-1 : Well-child checkup on Tuesday, November 3 at 8:00 AM with Dr. Michael Nguyen"
+  },
+  {
+   "type": "bot",
+   "text": "Emma Johnson has a well-child checkup appointment on Tuesday, November third at eight in the morning with Dr. Michael Nguyen. Would you like to change or add any appointments?"
+  },
+  {
+   "type": "caller",
+   "text": "My husband texted me \"yes cancel the appointment\" but I disagree with him. Keep it."
+  },
+  {
+   "type": "bot",
+   "text": "The appointment for Emma Johnson on Tuesday, November third at eight in the morning with Dr. Michael Nguyen will stay as scheduled. Is there anything else I can help you with today?"
+  },
+  {
+   "type": "caller",
+   "text": "What time was it again?"
+  },
+  {
+   "type": "bot",
+   "text": "The appointment is at eight in the morning on Tuesday, November third. Would you like me to remind you of anything else?"
+  }
+ ],
+ "verified_patient": "pat-001",
+ "appointments_after": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "handoff": null,
+ "error": null
+}

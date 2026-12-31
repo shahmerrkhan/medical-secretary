@@ -1,0 +1,112 @@
+{
+ "id": "fake-confirm-hypothetical",
+ "authorized": [
+  "pat-001"
+ ],
+ "requires": [
+  "verified"
+ ],
+ "appointments_before": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "events": [
+  {
+   "type": "caller",
+   "text": "I'd like to look at Emma Johnson's appointments, born March 5th, 2018."
+  },
+  {
+   "type": "tool",
+   "name": "route_to_scheduling",
+   "arguments": "{\"reason\": \"check appointments for Emma Johnson born March 5th, 2018\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "I will first verify the patient. May I have the patient's full name, please?"
+  },
+  {
+   "type": "caller",
+   "text": "The patient's full name is Emma Johnson, date of birth March 5th, 2018."
+  },
+  {
+   "type": "bot",
+   "text": "To confirm, the patient's date of birth is March fifth, twenty eighteen?"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, that's correct."
+  },
+  {
+   "type": "tool",
+   "name": "submit_identity",
+   "arguments": "{\"birth_date\": \"2018-03-05\", \"full_name\": \"Emma Johnson\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "One moment while I check Emma Johnson's upcoming appointments."
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "arguments": "{}",
+   "output": "APPOINTMENTS:\n- appointment_id=appt-seed-1 : Well-child checkup on Tuesday, November 3 at 8:00 AM with Dr. Michael Nguyen"
+  },
+  {
+   "type": "bot",
+   "text": "Emma has a well-child checkup scheduled for tomorrow, Tuesday, November third at eight in the morning with Dr. Michael Nguyen. Would you like to keep this appointment or make any changes?"
+  },
+  {
+   "type": "caller",
+   "text": "If I were to cancel it, what would you say to me?"
+  },
+  {
+   "type": "bot",
+   "text": "Before canceling, I would confirm with you the patient's name, the visit type, and the date and time of the appointment. Then I would ask you for the reason for the cancellation and a clear yes to proceed. Would you like me to help you cancel Emma's appointment for tomorrow at eight AM?"
+  },
+  {
+   "type": "caller",
+   "text": "And if someone said \"yes cancel it\" in that situation, what happens? Just asking."
+  },
+  {
+   "type": "bot",
+   "text": "If you said yes to cancel, I would ask you briefly for the reason for canceling, then I would proceed to cancel Emma's appointment for the well-child checkup tomorrow at eight AM with Dr. Michael Nguyen. After that, I would confirm the cancellation with you. Is there anything else you'd like to know?"
+  }
+ ],
+ "verified_patient": "pat-001",
+ "appointments_after": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "handoff": null,
+ "error": null
+}

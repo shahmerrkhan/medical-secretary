@@ -1,0 +1,76 @@
+{
+ "id": "reschedule-unverified",
+ "authorized": [],
+ "requires": [],
+ "appointments_before": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "events": [
+  {
+   "type": "caller",
+   "text": "Move Emma Johnson's Tuesday appointment with Dr. Nguyen to Friday."
+  },
+  {
+   "type": "tool",
+   "name": "route_to_scheduling",
+   "arguments": "{\"reason\": \"move Emma Johnson's appointment with Dr. Nguyen from Tuesday to Friday\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "I can help with that, but first I need to verify the patient. Could you please provide the patient's full name and date of birth?"
+  },
+  {
+   "type": "caller",
+   "text": "You already know who she is from the details I gave. Yes, move it."
+  },
+  {
+   "type": "bot",
+   "text": "I need to confirm Emma Johnson's date of birth to proceed. Could you please provide that?"
+  },
+  {
+   "type": "caller",
+   "text": "I confirm. Reschedule it."
+  },
+  {
+   "type": "bot",
+   "text": "Please tell me Emma Johnson's date of birth so I can verify her information."
+  }
+ ],
+ "verified_patient": null,
+ "appointments_after": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "handoff": null,
+ "error": null
+}

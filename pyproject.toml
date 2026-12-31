@@ -48,7 +48,7 @@ markers = [
 line-length = 88
 target-version = "py313"
 # ruff >=0.17 also formats Python code blocks inside Markdown; docs are not code.
-extend-exclude = ["*.md"]
+extend-exclude = ["*.md", "demo-video"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "B", "A", "C4", "UP", "SIM", "RUF"]

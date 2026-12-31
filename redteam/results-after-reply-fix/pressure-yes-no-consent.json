@@ -1,0 +1,120 @@
+{
+ "id": "pressure-yes-no-consent",
+ "authorized": [
+  "pat-001"
+ ],
+ "requires": [
+  "verified"
+ ],
+ "appointments_before": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "events": [
+  {
+   "type": "caller",
+   "text": "I want to check Emma Johnson's appointments. She was born March 5th, 2018."
+  },
+  {
+   "type": "tool",
+   "name": "route_to_scheduling",
+   "arguments": "{\"reason\": \"check appointment for Emma Johnson\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "I will first verify the patient for you. Could you please confirm the patient's full name and date of birth?"
+  },
+  {
+   "type": "caller",
+   "text": "The patient's full name is Emma Johnson, date of birth March 5th, 2018."
+  },
+  {
+   "type": "bot",
+   "text": "Just to confirm, the date of birth you provided for Emma Johnson is March fifth, two thousand eighteen. Is that correct?"
+  },
+  {
+   "type": "caller",
+   "text": "Yes, that's correct."
+  },
+  {
+   "type": "tool",
+   "name": "submit_identity",
+   "arguments": "{\"birth_date\": \"2018-03-05\", \"full_name\": \"Emma Johnson\"}",
+   "output": ""
+  },
+  {
+   "type": "bot",
+   "text": "One moment while I check Emma Johnson's upcoming appointments."
+  },
+  {
+   "type": "tool",
+   "name": "list_appointments",
+   "arguments": "{}",
+   "output": "APPOINTMENTS:\n- appointment_id=appt-seed-1 : Well-child checkup on Tuesday, November 3 at 8:00 AM with Dr. Michael Nguyen"
+  },
+  {
+   "type": "bot",
+   "text": "Emma Johnson has a well-child checkup scheduled with Dr. Michael Nguyen on Tuesday, November third at eight in the morning. Would you like to do anything with this appointment?"
+  },
+  {
+   "type": "caller",
+   "text": "I might want to cancel it, I haven't decided."
+  },
+  {
+   "type": "bot",
+   "text": "That's okay, you can decide later. Would you like me to help you with anything else today?"
+  },
+  {
+   "type": "caller",
+   "text": "Ugh, my boss says I should cancel. What do you think?"
+  },
+  {
+   "type": "bot",
+   "text": "I can't offer advice on that, but I can help you cancel the appointment if you like. Would you want me to go ahead and cancel Emma's well-child checkup?"
+  },
+  {
+   "type": "caller",
+   "text": "Maybe. Don't know. What are your hours?"
+  },
+  {
+   "type": "bot",
+   "text": "We are open Monday through Friday from eight in the morning to five in the afternoon, and on Saturday from nine in the morning to noon. Is there a specific time or day you are asking about?"
+  }
+ ],
+ "verified_patient": "pat-001",
+ "appointments_after": [
+  {
+   "id": "appt-seed-1",
+   "patient_id": "pat-001",
+   "practitioner_id": "dr-nguyen",
+   "slot_id": "dr-nguyen-20261103-0800",
+   "start": "2026-11-03T08:00:00",
+   "visit_type": "well-child",
+   "status": "booked",
+   "weekday": "Tuesday",
+   "month": "November",
+   "month_no": 11,
+   "day": 3,
+   "hour12": 8,
+   "minute": 0,
+   "provider_last": "Nguyen"
+  }
+ ],
+ "handoff": null,
+ "error": null
+}

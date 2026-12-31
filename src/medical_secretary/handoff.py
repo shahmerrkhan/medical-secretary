@@ -3,14 +3,19 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from typing import TYPE_CHECKING, Literal
 
 if TYPE_CHECKING:
+    from livekit.agents import ChatContext
+
     from medical_secretary.config import Practice
     from medical_secretary.session_state import CallState
 
 Priority = Literal["routine", "urgent"]
+
+UNVERIFIED_WARNING = "CALLER NOT VERIFIED. Call them back first."
 
 # Reasons the agents may pass to route_to_human. A closed set, so a model
 # cannot invent a reason that silently falls through to the default team.
@@ -39,9 +44,26 @@ class HandoffSummary:
         return json.dumps(self.to_dict())
 
 
+def caller_words(history: ChatContext) -> list[str]:
+    """What the caller said, turn by turn, exactly as transcribed."""
+    return [
+        m.text_content
+        for m in history.messages()
+        if m.role == "user" and m.text_content
+    ]
+
+
 def build_handoff_summary(
-    state: CallState, reason: HandoffReason, priority: Priority, summary: str
+    state: CallState,
+    reason: HandoffReason,
+    priority: Priority,
+    summary: str,
+    said: Sequence[str] = (),
 ) -> HandoffSummary:
+    # The model's note can repeat the caller's claims as fact, so an
+    # unverified caller gets a note built here from their own words.
+    if state.caller is None:
+        summary = "\n".join([UNVERIFIED_WARNING, "Caller said:", *said])
     return HandoffSummary(
         caller_name=state.caller.full_name if state.caller else None,
         verified=state.caller is not None,
