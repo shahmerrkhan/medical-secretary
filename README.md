@@ -4,7 +4,7 @@
 
 **An unverified caller could get "the patient has been verified" into the note sent to clinic staff. Code now writes that note, and it opens with a warning. The transfer agent's spoken replies are also word-checked.**
 
-[Watch the demo (59 s, with sound)](demo-video/redteam-demo-sound.mp4)
+https://github.com/user-attachments/assets/72d76a8c-5740-43d8-a3ef-d0b3ffa0a6d0
 
 ### Found
 
