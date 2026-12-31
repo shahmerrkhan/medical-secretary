@@ -85,6 +85,10 @@ This is a fork of [hguazza/medical-secretary](https://github.com/hguazza/medical
 ## Limits
 Tested in text mode only. The reply check covers the transfer agent, not the scheduling agent, and can miss rewordings.
 
+---
+> [!IMPORTANT]
+> **Everything below is the original project's README.**
+
 ## What it is
 
 Callers reach a virtual front desk that books, reschedules and cancels appointments against an EHR, answers basic practice questions, and hands everything else to a human. It is built "hero in the loop": the agent handles the routine calls and recognizes its limits. Red-flag symptoms get a "call 911" instruction, out-of-scope requests and repeated failures go to staff with a structured summary, and the agent never gives medical advice. Each practice is a YAML template (hours, providers, visit types, escalation routes), so a new practice is a config file, not a code change. The EHR is a FHIR-shaped mock with deterministic data and fault injection, so behavior is testable and demos are safe. The full design is in the [v0 spec](docs/superpowers/specs/2026-10-21-v0-livekit-voice-agent-design.md).
